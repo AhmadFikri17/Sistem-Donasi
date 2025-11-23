@@ -1,0 +1,560 @@
+/* ========================================
+   CRUD DONATUR CSS - GREEN THEME
+   Warna: Hijau gelap, hijau muda, putih
+   Konsisten dengan dashboard sebelumnya
+======================================== */
+
+/* RESET & BASE STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+.wrap {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ========================================
+   SIDEBAR STYLES - HIJAU GELAP
+======================================== */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(135deg, #1a535c 0%, #2a6b5e 100%);
+    color: white;
+    padding: 2rem 1.5rem;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.sidebar h3 {
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #4ecdc4;
+    text-align: center;
+}
+
+.side-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.side-list a {
+    color: #e9ecef;
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.side-list a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    transform: translateX(5px);
+}
+
+.side-list a.active {
+    background-color: #4ecdc4;
+    color: white;
+    box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+}
+
+/* ========================================
+   CONTENT AREA STYLES
+======================================== */
+.content {
+    flex: 1;
+    margin-left: 280px;
+    padding: 2rem;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.page-head {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.page-head h1 {
+    color: #1a535c;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.page-head p {
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   MESSAGE NOTIFICATION STYLES
+======================================== */
+.message {
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid;
+    font-weight: 500;
+    animation: slideDown 0.3s ease-out;
+}
+
+.message.success {
+    background: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+.message.warning {
+    background: #fff3cd;
+    color: #856404;
+    border-color: #ffeeba;
+}
+
+.message.error {
+    background: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   BUTTON STYLES
+======================================== */
+.btn {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 0.9rem;
+    justify-content: center;
+    border: none;
+}
+
+.btn.small {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+.btn.secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn.secondary:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}
+
+.btn.danger {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn.danger:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.btn.success {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn.success:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.btn:not(.secondary):not(.danger):not(.success) {
+    background: linear-gradient(135deg, #4ecdc4 0%, #1a535c 100%);
+    color: white;
+}
+
+.btn:not(.secondary):not(.danger):not(.success):hover {
+    background: linear-gradient(135deg, #1a535c 0%, #4ecdc4 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(26, 83, 92, 0.3);
+}
+
+/* ========================================
+   PANEL & TABLE STYLES
+======================================== */
+.panel {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+thead {
+    background: linear-gradient(135deg, #1a535c 0%, #2a6b5e 100%);
+}
+
+th {
+    color: white;
+    padding: 1rem 1.5rem;
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+}
+
+th:first-child {
+    border-top-left-radius: 8px;
+}
+
+th:last-child {
+    border-top-right-radius: 8px;
+}
+
+td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+    color: #495057;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* ========================================
+   TAG & STATUS STYLES
+======================================== */
+.tag {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+.tag.active {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.tag.closed {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.tag.anonim {
+    background-color: #e9ecef;
+    color: #495057;
+    border: 1px solid #dee2e6;
+}
+
+/* ========================================
+   ACTION BUTTON GROUP STYLES
+======================================== */
+.action-group {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* ========================================
+   FOOTER STYLES
+======================================== */
+footer {
+    background: linear-gradient(135deg, #1a535c 0%, #2a6b5e 100%);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-left: 280px;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+@media (max-width: 768px) {
+    .wrap {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 1rem;
+    }
+    
+    .content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    footer {
+        margin-left: 0;
+    }
+    
+    .side-list {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 0.5rem;
+    }
+    
+    .side-list a {
+        white-space: nowrap;
+        padding: 0.8rem 1rem;
+    }
+    
+    th, td {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    /* Hide some columns on mobile */
+    td:nth-child(4), /* Tanggal Daftar column */
+    th:nth-child(4) {
+        display: none;
+    }
+    
+    .action-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn.small {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .panel {
+        padding: 1rem;
+    }
+    
+    th, td {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Hide more columns on very small screens */
+    td:nth-child(3), /* Email column */
+    th:nth-child(3) {
+        display: none;
+    }
+    
+    .page-head h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* ========================================
+   ANIMATIONS & ENHANCEMENTS
+======================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel {
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+tbody tr {
+    animation: slideIn 0.4s ease-out;
+}
+
+tbody tr:nth-child(even) {
+    animation-delay: 0.1s;
+}
+
+/* Scrollbar styling */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #4ecdc4;
+    border-radius: 3px;
+}
+
+.table-wrap::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-wrap::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb {
+    background: #4ecdc4;
+    border-radius: 4px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb:hover {
+    background: #1a535c;
+}
+
+/* ========================================
+   SPECIAL STYLES FOR DONATUR TABLE
+======================================== */
+.donatur-name {
+    font-weight: 600;
+    color: #1a535c;
+}
+
+.donatur-email {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.registration-date {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* Anonim donatur special styling */
+.anonim-row {
+    background-color: #f8f9fa;
+}
+
+.anonim-row:hover {
+    background-color: #e9ecef;
+}
+
+/* Button group for actions */
+.button-group {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* Status indicator */
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-dot.active {
+    background-color: #28a745;
+}
+
+.status-dot.closed {
+    background-color: #dc3545;
+}
+
+/* Add button special styling */
+.add-button {
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #4ecdc4 0%, #1a535c 100%);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.add-button:hover {
+    background: linear-gradient(135deg, #1a535c 0%, #4ecdc4 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(26, 83, 92, 0.3);
+}

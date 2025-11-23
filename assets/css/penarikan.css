@@ -1,0 +1,623 @@
+/* ========================================
+   PENARIKAN DANA CSS - GREEN THEME
+   Warna: Hijau gelap, hijau muda, putih
+======================================== */
+
+/* RESET & BASE STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+.wrap {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ========================================
+   SIDEBAR STYLES - HIJAU GELAP
+======================================== */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(135deg, #1a535c 0%, #2a6b5e 100%);
+    color: white;
+    padding: 2rem 1.5rem;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.sidebar h3 {
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #4ecdc4;
+    text-align: center;
+}
+
+.side-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.side-list a {
+    color: #e9ecef;
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.side-list a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    transform: translateX(5px);
+}
+
+.side-list a.active {
+    background-color: #4ecdc4;
+    color: white;
+    box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+}
+
+/* ========================================
+   CONTENT AREA STYLES
+======================================== */
+.content {
+    flex: 1;
+    margin-left: 280px;
+    padding: 2rem;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.page-head {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.page-head h1 {
+    color: #1a535c;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.page-head p {
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   PANEL STYLES
+======================================== */
+.panel {
+    background: white;
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 2rem;
+    animation: fadeInUp 0.6s ease-out;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.panel h2 {
+    color: #1a535c;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e9ecef;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   FORM STYLES - IMPROVED LAYOUT
+======================================== */
+.form-container {
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.form-group {
+    margin-bottom: 1.8rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.8rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    color: #1a535c;
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="file"],
+textarea,
+select {
+    width: 100%;
+    padding: 0.85rem 1.1rem;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+    font-family: inherit;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+input[type="file"]:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #4ecdc4;
+    box-shadow: 0 0 0 4px rgba(78, 205, 196, 0.15);
+    background-color: #fafffe;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+}
+
+/* Input dengan icon atau prefix */
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-prefix {
+    position: absolute;
+    left: 1.1rem;
+    color: #6c757d;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.input-group input {
+    padding-left: 2.8rem;
+}
+
+/* ========================================
+   BUTTON STYLES
+======================================== */
+.btn-group {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 1rem;
+    justify-content: center;
+    border: none;
+}
+
+.btn.primary {
+    background: linear-gradient(135deg, #4ecdc4 0%, #1a535c 100%);
+    color: white;
+}
+
+.btn.primary:hover {
+    background: linear-gradient(135deg, #1a535c 0%, #4ecdc4 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(26, 83, 92, 0.35);
+}
+
+.btn.secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn.secondary:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(108, 117, 125, 0.35);
+}
+
+/* ========================================
+   ALERT STYLES
+======================================== */
+.alert {
+    padding: 1.1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid;
+    font-weight: 500;
+    animation: slideDown 0.3s ease-out;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.alert.success {
+    background: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+.alert.error {
+    background: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
+
+.alert.info {
+    background: #fff3cd;
+    color: #856404;
+    border-color: #ffeeba;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   TABLE STYLES
+======================================== */
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+thead {
+    background: linear-gradient(135deg, #1a535c 0%, #2a6b5e 100%);
+}
+
+th {
+    color: white;
+    padding: 1rem 1.5rem;
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+}
+
+th:first-child {
+    border-top-left-radius: 8px;
+}
+
+th:last-child {
+    border-top-right-radius: 8px;
+}
+
+td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+    color: #495057;
+    vertical-align: top;
+}
+
+tr:hover td {
+    background-color: #f8f9fa;
+}
+
+/* ========================================
+   STATUS BADGE STYLES
+======================================== */
+.status-badge {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+.status-diajukan {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+.status-disetujui {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.status-ditolak {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.status-dalam-proses {
+    background-color: #cce7ff;
+    color: #004085;
+    border: 1px solid #b3d7ff;
+}
+
+/* ========================================
+   CAMPAIGN INFO STYLES
+======================================== */
+.campaign-info {
+    background: #f8f9fa;
+    padding: 1.3rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.8rem;
+    border-left: 4px solid #4ecdc4;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.info-text {
+    color: #6c757d;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+.amount-highlight {
+    font-weight: 700;
+    color: #1a535c;
+    font-size: 1.2rem;
+}
+
+/* ========================================
+   FOOTER STYLES
+======================================== */
+footer {
+    background: linear-gradient(135deg, #1a535c 0%, #2a6b5e 100%);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-left: 280px;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+@media (max-width: 768px) {
+    .wrap {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 1rem;
+    }
+    
+    .content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    footer {
+        margin-left: 0;
+    }
+    
+    .side-list {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 0.5rem;
+    }
+    
+    .side-list a {
+        white-space: nowrap;
+        padding: 0.8rem 1rem;
+    }
+    
+    .panel {
+        padding: 1.5rem;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .btn-group {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+    
+    th, td {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .panel {
+        padding: 1rem;
+    }
+    
+    .page-head h1 {
+        font-size: 1.8rem;
+    }
+    
+    th, td {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Hide some columns on mobile */
+    td:nth-child(6), /* Deskripsi column */
+    th:nth-child(6) {
+        display: none;
+    }
+}
+
+/* ========================================
+   SCROLLBAR STYLING
+======================================== */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #4ecdc4;
+    border-radius: 3px;
+}
+
+.table-wrap::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-wrap::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb {
+    background: #4ecdc4;
+    border-radius: 4px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb:hover {
+    background: #1a535c;
+}
+
+/* ========================================
+   FORM VALIDATION STYLES
+======================================== */
+.required::after {
+    content: " *";
+    color: #e74c3c;
+}
+
+/* Select dropdown styling */
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'><path fill='%236c757d' d='M2 0L0 2h4zm0 5L0 3h4z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    padding-right: 2.5rem;
+}
+
+/* File input styling */
+input[type="file"] {
+    padding: 0.7rem;
+    border: 2px dashed #e9ecef;
+    background-color: #fafafa;
+    cursor: pointer;
+}
+
+input[type="file"]:hover {
+    border-color: #4ecdc4;
+    background-color: #f0fffe;
+}
+
+/* Helper text */
+.helper-text {
+    color: #6c757d;
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+    display: block;
+    line-height: 1.4;
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* Input error state */
+input.error,
+select.error,
+textarea.error {
+    border-color: #e74c3c;
+}
+
+input.error:focus,
+select.error:focus,
+textarea.error:focus {
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.15);
+}
+
+.error-message {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+    display: block;
+}

@@ -1,0 +1,549 @@
+/* ========================================
+   CRUD LAPORAN CSS - GREEN THEME
+   Warna: Hijau gelap, hijau muda, putih
+   Konsisten dengan dashboard sebelumnya
+======================================== */
+
+/* RESET & BASE STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+.wrap {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ========================================
+   SIDEBAR STYLES - HIJAU GELAP
+======================================== */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(135deg, #1a535c 0%, #2a6b5e 100%);
+    color: white;
+    padding: 2rem 1.5rem;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.sidebar h3 {
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #4ecdc4;
+    text-align: center;
+}
+
+.side-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.side-list a {
+    color: #e9ecef;
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.side-list a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    transform: translateX(5px);
+}
+
+.side-list a.active {
+    background-color: #4ecdc4;
+    color: white;
+    box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+}
+
+/* ========================================
+   CONTENT AREA STYLES
+======================================== */
+.content {
+    flex: 1;
+    margin-left: 280px;
+    padding: 2rem;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.page-head {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.page-head h1 {
+    color: #1a535c;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.page-head p {
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   BUTTON STYLES
+======================================== */
+.btn {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 0.9rem;
+    justify-content: center;
+    border: none;
+}
+
+.btn.small {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+.btn.secondary {
+    background-color: #6c757d;
+    height: 32px;
+    color: white;
+}
+
+.btn.secondary:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}
+
+.btn.danger {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn.danger:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.btn:not(.secondary):not(.danger) {
+    background: linear-gradient(135deg, #4ecdc4 0%, #1a535c 100%);
+    color: white;
+}
+
+.btn:not(.secondary):not(.danger):hover {
+    background: linear-gradient(135deg, #1a535c 0%, #4ecdc4 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(26, 83, 92, 0.3);
+}
+
+/* ========================================
+   PANEL & TABLE STYLES
+======================================== */
+.panel {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.panel h3 {
+    color: #1a535c;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+thead {
+    background: linear-gradient(135deg, #1a535c 0%, #2a6b5e 100%);
+}
+
+th {
+    color: white;
+    padding: 1rem 1.5rem;
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+}
+
+th:first-child {
+    border-top-left-radius: 8px;
+}
+
+th:last-child {
+    border-top-right-radius: 8px;
+}
+
+td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+    color: #495057;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* ========================================
+   ACTION BUTTON GROUP STYLES
+======================================== */
+.action-group {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Form inline styles */
+form[style*="display:inline"] {
+    display: inline !important;
+}
+
+/* ========================================
+   FOOTER STYLES
+======================================== */
+footer {
+    background: linear-gradient(135deg, #1a535c 0%, #2a6b5e 100%);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-left: 280px;
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+@media (max-width: 768px) {
+    .wrap {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 1rem;
+    }
+    
+    .content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    footer {
+        margin-left: 0;
+    }
+    
+    .side-list {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 0.5rem;
+    }
+    
+    .side-list a {
+        white-space: nowrap;
+        padding: 0.8rem 1rem;
+    }
+    
+    th, td {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    /* Hide some columns on mobile */
+    td:nth-child(3), /* Campaign column */
+    th:nth-child(3) {
+        display: none;
+    }
+    
+    .action-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn.small {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .panel {
+        padding: 1rem;
+    }
+    
+    th, td {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Hide more columns on very small screens */
+    td:nth-child(4), /* Total Dana column */
+    th:nth-child(4) {
+        display: none;
+    }
+    
+    .panel h3 {
+        font-size: 1.3rem;
+    }
+}
+
+/* ========================================
+   ANIMATIONS & ENHANCEMENTS
+======================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel {
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+tbody tr {
+    animation: slideIn 0.4s ease-out;
+}
+
+tbody tr:nth-child(even) {
+    animation-delay: 0.1s;
+}
+
+/* Scrollbar styling */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #4ecdc4;
+    border-radius: 3px;
+}
+
+.table-wrap::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-wrap::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb {
+    background: #4ecdc4;
+    border-radius: 4px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb:hover {
+    background: #1a535c;
+}
+
+/* ========================================
+   SPECIAL STYLES FOR LAPORAN TABLE
+======================================== */
+.laporan-title {
+    font-weight: 600;
+    color: #1a535c;
+    max-width: 250px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.campaign-name {
+    color: #2a6b5e;
+    font-weight: 500;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dana-amount {
+    font-weight: 700;
+    color: #1a535c;
+    font-size: 1.1rem;
+}
+
+.laporan-date {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* Empty state styling */
+.empty-state {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: #6c757d;
+}
+
+.empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    color: #6c757d;
+    margin-bottom: 1.5rem;
+}
+
+/* Success message styling */
+.success-message {
+    background: #d4edda;
+    color: #155724;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border: 1px solid #c3e6cb;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header styling override */
+.content h1 {
+    color: #1a535c !important;
+    font-size: 2.2rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.5rem !important;
+}
+
+.content p {
+    color: #6c757d !important;
+    font-size: 1.1rem !important;
+}
+
+/* Add button special styling */
+.add-button-container {
+    margin-bottom: 1.5rem;
+}
+
+/* Table responsive enhancements */
+@media (max-width: 768px) {
+    .laporan-title,
+    .campaign-name {
+        max-width: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .laporan-title,
+    .campaign-name {
+        max-width: 120px;
+    }
+}
+
+/* Print styles for laporan */
+@media print {
+    .sidebar,
+    .btn,
+    footer {
+        display: none;
+    }
+    
+    .content {
+        margin-left: 0;
+        padding: 0;
+    }
+    
+    .panel {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    
+    table {
+        border: 1px solid #ddd;
+    }
+    
+    th {
+        background: #f8f9fa !important;
+        color: #333 !important;
+    }
+}
+

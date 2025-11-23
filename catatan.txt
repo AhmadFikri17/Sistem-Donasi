@@ -1,0 +1,7 @@
+email donatur ibad20@gmail.com
+password 1-8
+
+email penerima kensato@gmail.com
+password 1-8
+
+
