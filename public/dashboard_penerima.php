@@ -274,7 +274,7 @@ $aktivitas_list = array_slice($aktivitas_list, 0, 10);
             </div>
 
             <div class="card">
-                <h3>Total Penyaluran</h3>
+                <h3>Total Dana Terkumpul di Laporan</h3>
                 <div class="val"><?php echo formatRupiah($total_penyaluran); ?></div>
             </div>
 

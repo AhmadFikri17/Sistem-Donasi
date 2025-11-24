@@ -35,7 +35,7 @@
         <input type="password" name="password" placeholder="Kata Sandi" required />
         <input type="password" name="password_confirm" placeholder="Konfirmasi Kata Sandi" required />
         <button type="submit" class="btn-register">Daftar</button>
-        <p class="login-text">Belum punya akun? <a href="login_donatur.php">Daftar</a></p>
+        <p class="login-text">Sudah punya akun? <a href="login_donatur.php">Login</a></p>
         <!--<p class="login-link">
           Sudah punya akun? <a href="login_donatur.php">Masuk di sini</a>-->
       </form>
