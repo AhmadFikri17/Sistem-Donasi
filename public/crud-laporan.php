@@ -1,6 +1,6 @@
 <?php
 /**
- * crud-laporan.php
+ * crud-laporan.php - DIPERBAIKI
  * Menampilkan & mengelola laporan penggunaan dana campaign
  * Database Oracle (oci8)
  */
@@ -36,27 +36,52 @@ if (!$id_penerima) {
 }
 
 // -----------------------------------------------------
-// Handle Generate Laporan Bulanan
+// Ambil daftar campaign aktif untuk dropdown
+// -----------------------------------------------------
+$campaigns_aktif = [];
+$stmt_camp = oci_parse($conn, "
+    SELECT id_campaign, judul_campaign 
+    FROM campaign 
+    WHERE id_penerima = :id_penerima 
+    AND status = 'Aktif'
+    ORDER BY judul_campaign
+");
+oci_bind_by_name($stmt_camp, ":id_penerima", $id_penerima);
+oci_execute($stmt_camp);
+while ($row = oci_fetch_assoc($stmt_camp)) {
+    $campaigns_aktif[] = $row;
+}
+oci_free_statement($stmt_camp);
+
+// -----------------------------------------------------
+// Handle Generate Laporan Bulanan - DIPERBAIKI
 // -----------------------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate_laporan'])) {
     $bulan = intval($_POST['bulan']);
     $tahun = intval($_POST['tahun']);
     $judul_laporan = trim($_POST['judul_laporan']);
+    $id_campaign = isset($_POST['id_campaign']) && !empty($_POST['id_campaign']) ? intval($_POST['id_campaign']) : null;
     
     if ($bulan && $tahun && $judul_laporan) {
         try {
-            // Panggil stored procedure
-            $stmt_proc = oci_parse($conn, "BEGIN GEN_LAPORAN_BULANAN(:id_penerima, :bulan, :tahun, :judul, :id_laporan); END;");
+            // Panggil stored procedure yang diperbaiki
+            $stmt_proc = oci_parse($conn, "BEGIN GEN_LAPORAN_BULANAN(:id_penerima, :bulan, :tahun, :judul, :id_campaign, :id_laporan); END;");
             
             $id_laporan = null;
             oci_bind_by_name($stmt_proc, ":id_penerima", $id_penerima);
             oci_bind_by_name($stmt_proc, ":bulan", $bulan);
             oci_bind_by_name($stmt_proc, ":tahun", $tahun);
             oci_bind_by_name($stmt_proc, ":judul", $judul_laporan);
+            oci_bind_by_name($stmt_proc, ":id_campaign", $id_campaign);
             oci_bind_by_name($stmt_proc, ":id_laporan", $id_laporan, 40, SQLT_INT);
             
             if (oci_execute($stmt_proc)) {
-                $_SESSION['success'] = "✅ Laporan berhasil digenerate dengan ID: " . $id_laporan;
+                $_SESSION['success'] = "✅ Laporan berhasil digenerate!";
+                if ($id_campaign) {
+                    $_SESSION['success'] .= " (ID terakhir: " . $id_laporan . ")";
+                } else {
+                    $_SESSION['success'] .= " Multiple laporan dibuat untuk semua campaign aktif.";
+                }
                 header("Location: crud-laporan.php");
                 exit;
             } else {
@@ -100,7 +125,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus'])) {
 // -----------------------------------------------------
 $laporan = [];
 
-// Query yang diperbaiki - hanya ambil kolom yang ada
 $sql = oci_parse(
     $conn,
     "SELECT
@@ -253,6 +277,12 @@ function namaBulan($bulan) {
         .btn-detail:hover {
             background: #138496;
         }
+        .info-text {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+            display: block;
+        }
     </style>
 </head>
 
@@ -271,7 +301,7 @@ function namaBulan($bulan) {
         <a href="crud-donatur.php">Kelola Donatur</a>
         <a href="crud-laporan.php" class="active">Laporan Donasi</a>
         <a href="penarikan_dana.php">Penarikan Dana</a>
-        <a href="../index.php">Logout</a>
+        <a href="../controller/logout_penerimaController.php" class="logout">Logout</a>
     </div>
 </aside>
 
@@ -296,7 +326,7 @@ function namaBulan($bulan) {
         </div>
     <?php endif; ?>
 
-    <!-- FORM GENERATE LAPORAN BULANAN -->
+    <!-- FORM GENERATE LAPORAN BULANAN - DIPERBAIKI -->
     <div class="form-generate">
         <h3 style="margin-bottom:20px; color:#2f4a2f; font-size:20px;">🚀 Generate Laporan Bulanan</h3>
         <form method="POST">
@@ -319,10 +349,28 @@ function namaBulan($bulan) {
                 </div>
                 
                 <div class="form-group">
+                    <label>🎯 Pilih Campaign</label>
+                    <select name="id_campaign">
+                        <option value="">-- Semua Campaign Aktif --</option>
+                        <?php foreach ($campaigns_aktif as $camp): ?>
+                            <option value="<?= $camp['ID_CAMPAIGN'] ?>">
+                                <?= htmlspecialchars($camp['JUDUL_CAMPAIGN']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                    <span class="info-text">
+                        Kosongkan untuk generate laporan semua campaign aktif yang memiliki donasi
+                    </span>
+                </div>
+                
+                <div class="form-group">
                     <label>📝 Judul Laporan</label>
                     <input type="text" name="judul_laporan" 
                            placeholder="Contoh: Laporan Donasi Bulan <?= namaBulan(date('n')) ?> <?= date('Y') ?>" 
                            required style="width: 350px;">
+                    <span class="info-text">
+                        Judul akan ditambahkan dengan nama campaign secara otomatis
+                    </span>
                 </div>
             </div>
             

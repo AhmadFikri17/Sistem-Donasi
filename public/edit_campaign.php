@@ -210,7 +210,9 @@ $progress = $target_val > 0 ? min(max(($terkumpul_val / $target_val) * 100, 0), 
             <a class="active" href="crud-campaign.php">Kelola Campaign</a>
             <a href="crud-donasi.php">Kelola Donasi</a>
             <a href="crud-donatur.php">Kelola Donatur</a>
-            <a href="crud-laporan.php">Kelola Laporan</a>
+            <a href="crud-laporan.php">Laporan Donasi</a>
+            <a href="penarikan_dana.php">Penarikan Dana</a>
+            <a href="../index.php">Logout</a>
         </div>
     </div>
 

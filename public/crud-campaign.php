@@ -227,7 +227,7 @@ if ($search || $filter_status) {
             <a href="crud-donasi.php">Kelola Donasi</a>
             <a href="crud-donatur.php">Kelola Donatur</a>
             <a href="crud-laporan.php">Laporan Donasi</a>
-            <a href="penarikan_dana.php">Penarikan dana</a>
+            <a href="penarikan_dana.php">Penarikan Dana</a>
             <a href="../controller/logout_penerimaController.php">Logout</a>
         </div>
     </div>
